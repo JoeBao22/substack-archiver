@@ -12,8 +12,13 @@ every note, saving them to data/<name>/notes/.
       Cursor pagination (nextCursor); note content lives in item.comment (body/date/reaction_count/restacks/attachments).
 
 == Command line ==
-  python lib/substack_notes.py platformer
-  python lib/substack_notes.py platformer --name platformer   # custom output folder name
+  python lib/substack_notes.py platformer              # -> data/platformer/notes/
+  python lib/substack_notes.py platformer --name foo   # force the output folder name
+
+By default the output folder matches the name `pull` derives from the same target
+(the subdomain), so running `pull platformer` and then `substack_notes.py platformer`
+puts the Notes under data/platformer/ and the publication's index.html shows a Notes
+link. Pass --name to override (e.g. to group several publications by one author).
 
 Output:
   data/<name>/notes/notes.json   all notes as simplified raw records
@@ -167,7 +172,13 @@ h1 {{ font-family:inherit; font-size:1.3rem; }}
 
 def pull_notes(target: str, name: str = None, max_notes: int = None):
     uid, disp, handle = resolve_user_id(target)
-    name = name or handle or str(uid)
+    # Default the output folder to the SAME name `pull` derives from this target
+    # (subdomain minus ".substack.com"), so Notes land alongside the articles and the
+    # publication's index.html links to them. Override with --name. Falls back to the
+    # author handle / uid when the target isn't publication-shaped.
+    if not name:
+        host = s.resolve_host(target)
+        name = s.safe_name(host.replace(".substack.com", "").lstrip("@")) or handle or str(uid)
     outdir = ROOT / "data" / name / "notes"
     outdir.mkdir(parents=True, exist_ok=True)
     print(f"=== {disp} (@{handle}, uid={uid}) fetching Notes -> {outdir} ===")
@@ -186,7 +197,7 @@ def pull_notes(target: str, name: str = None, max_notes: int = None):
     body = "\n".join(_render_note(n) for n in notes)
     (outdir / "index.html").write_text(
         PAGE.format(name=html.escape(disp), n=len(notes), notes=body), encoding="utf-8")
-    print(f"=== Done, {len(notes)} Notes -> {outdir}\\index.html ===")
+    print(f"=== Done, {len(notes)} Notes -> {outdir / 'index.html'} ===")
     return notes
 
 

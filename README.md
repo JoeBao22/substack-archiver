@@ -51,6 +51,9 @@ python lib/build_master_index.py
 python lib/substack_notes.py platformer
 ```
 
+Use the **same name** for steps 2 and 6 (here `platformer`) and the Notes land in the
+same `data/platformer/` folder, so the publication's index page shows a 📝 Notes link.
+
 Then open `data/index.html` (everything you've archived) or
 `data/<publication>/index.html` (one publication) and read any post offline.
 
