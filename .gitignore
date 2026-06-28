@@ -1,0 +1,13 @@
+# Login credentials — NEVER commit
+lib/.substack_cookie
+lib/.substack_cookies.json
+lib/.substack_cookie.tmp
+
+# Scraped output / logs / caches
+data/
+*.log
+*.log.err
+__pycache__/
+*.pyc
+.DS_Store
+.cookie_profile_tmp/
