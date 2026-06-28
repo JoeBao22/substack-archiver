@@ -192,4 +192,6 @@ The `status` column in `index.csv`:
 
 ## License
 
-[MIT](LICENSE).
+[AGPL-3.0](LICENSE) (GNU Affero General Public License v3.0).
+
+In plain terms: **personal / internal local use is unrestricted**; but if you **distribute it, or run it (including a modified version) as a network service for others** — commercial or not — you **must release your modifications under the AGPL too**. This closes the "take it closed-source into a commercial product / SaaS" loophole and keeps improvements flowing back.
